@@ -15,8 +15,12 @@ public:
 	void Draw() override;
 	void Release() override;
 private:
+	void DrawTutorialText(int tutorialIndex,float x, float y);
+	Transform SetPicturePos(int x, int y);
+
 	std::vector<int> hMetaPict_;
 	std::vector<int> hClubPict_;
+	std::vector<int> hTutorialPict_;
 	Transform tHitMeta;
 	Transform tArow;
 	Transform tClub;

@@ -36,6 +36,19 @@ void UI::Initialize()
 	{
 		assert(hClubPict_[i] >= 0);
 	}
+	/*メモ
+	  文字が歪んで見えたのは画像の比率が悪かった
+	  画像を編集して比率を正しく直す
+	*/
+
+	//チュートリアルのテキスト画像を読み込む
+	hTutorialPict_.push_back(Image::Load("tutorialText_01.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_02.png"));
+	for (int i = 0; i < hTutorialPict_.size(); i++)
+	{
+		assert(hTutorialPict_[i] >= 0);
+	}
+
 	//メータの位置
 	tHitMeta.position_.x = 0.2f;
 	tHitMeta.position_.y = 0.2f;
@@ -45,9 +58,10 @@ void UI::Initialize()
 	tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	tArow.position_.z = 0.0f;
 	//クラブUIの位置
-	tClub.position_.x = 0.85f;
-	tClub.position_.y = 0.9f;
-	tClub.position_.z = 0.0f;
+	tClub = SetPicturePos(1200, 50);
+	//tClub.position_.x = 0.85f;
+	//tClub.position_.y = 0.9f;
+	//tClub.position_.z = 0.0f;
 }
 
 void UI::Update()
@@ -147,6 +161,42 @@ void UI::Draw()
 	{
 		tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	}
+	DrawTutorialText(0, 0.1f, 0.1f);
+}
+
+void UI::DrawTutorialText(int textPictIndex, float x, float y)
+{
+	if (textPictIndex < 0 || textPictIndex >= hTutorialPict_.size())
+	{
+		return;
+	}
+
+	Transform tTutorial;
+	tTutorial.position_.x = x;
+	tTutorial.position_.y = y;
+	tTutorial.position_.z = 0.0f;
+
+	Image::SetTransform(hTutorialPict_[textPictIndex], tTutorial);
+	Image::Draw(hTutorialPict_[textPictIndex]);
+}
+
+Transform UI::SetPicturePos(int x, int y)
+{
+	//Textクラスからの計算
+	float px, py;
+
+	px = (float)(x - Direct3D::screenWidth_ / 2);
+	py = (float)(-y + Direct3D::screenHeight_ / 2);	//Y軸は+-反転
+
+	px /= (float)(Direct3D::screenWidth_ / 2.0f);
+	py /= (float)(Direct3D::screenHeight_ / 2.0f);
+
+	Transform tmpTransform;
+	tmpTransform.position_.x = px;
+	tmpTransform.position_.y = py;
+	tmpTransform.position_.z = 0.0f;
+
+	return tmpTransform;
 }
 
 void UI::Release()

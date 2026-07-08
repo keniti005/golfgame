@@ -87,16 +87,16 @@ void Player::Update()
 	switch (pGolfClub->ChangeClub())
 	{
 	case IRONCLUB:
-		velocity_.y = 2.0f;
-		velocity_.z = 3.0f;
+		velocity_.y = 1.7f;
+		velocity_.z = 2.7f;
 		break;
 	case WOODENCLUB:
-		velocity_.y = 3.5f;
-		velocity_.z = 1.5f;
+		velocity_.y = 2.7f;
+		velocity_.z = 1.4f;
 		break;
 	case SMALLCLUB:
 		velocity_.y = 0.0f;
-		velocity_.z = 2.7f;
+		velocity_.z = 2.4f;
 		break;
 	default:
 		break;
