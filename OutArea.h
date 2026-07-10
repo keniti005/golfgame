@@ -1,5 +1,6 @@
 #pragma once
 #include "Engine/GameObject.h"
+#include <vector>
 
 class OutArea :
 	public GameObject
@@ -11,7 +12,10 @@ public:
 	void Update() override;
 	void Draw() override;
 	void Release() override;
-	int GetModelHandle() const { return hModel_; }
+	int GetModelHandle() const { return hModels_[stageModelNum_]; }
+	void SetModelNum(int stageModelNum) { stageModelNum_ = stageModelNum; }
 private:
-	int hModel_;
+	//int hModel_;
+	std::vector<int> hModels_;
+	int stageModelNum_;
 };

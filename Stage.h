@@ -12,10 +12,10 @@ public:
     void Update() override;
     void Draw() override;
     void Release() override;
-    int GetModelHandle() const { return hModel_; }
+    int GetModelHandle() const { return hModels_[stageNum_]; }
 private:
-    std::vector<int> LoadStageObjectCsv_;
-    std::vector<int> hStageModels_;
+    int stageNum_;
+    std::vector<int> hModels_;
     int hModel_;
 };
 

@@ -2,14 +2,14 @@
 #include "Engine/Model.h"
 #include "Tree.h"
 #include "LakeArea.h"
-#include "sandArea.h"
+#include "SandArea.h"
 #include "OutArea.h"
 #include "Goal.h"
 #include "Engine/CsvReader.h"
 #include <string>
 
 Stage::Stage(GameObject* parent)
-	:GameObject(parent, "Stage"), hModel_(-1)
+	:GameObject(parent, "Stage"), hModel_(-1), stageNum_(0)
 {
 }
 
@@ -22,24 +22,27 @@ void Stage::Initialize()
 	transform_.scale_.x = 1.0f;
 	transform_.scale_.y = 1.0f;
 	transform_.scale_.z = 1.0f;
-	//std::vector<std::string> fileName =
-	//{
-	//	"tyutrialGround.fbx",
-	//	"ground.fbx"
-	//};
-	//for (int i = 0; i < fileName.size(); i++)
-	//{
-	//	hStageModels_.push_back(Model::Load(fileName[i]));
-	//	assert(hStageModels_[i] >= 0);
-	//}
-	//hStageModels_.push_back(Model::Load(fileName[0]));
-	//assert(hStageModels_[0] >= 0);
+	std::vector<std::string> stageFileName =
+	{
+		"tyutrialGround.fbx",
+		"ground.fbx"
+	};
+	for (int i = 0; i < stageFileName.size(); i++)
+	{
+		hModels_.push_back(Model::Load(stageFileName[i]));
+		assert(hModels_[i] >= 0);
+	}
+
+	std::vector<std::string> stageCsvFileName =
+	{
+		"Stage00.csv",
+		"Stage01.csv"
+	};
 	//hModel_ = Model::Load("ground.fbx");
-	hModel_ = Model::Load("tyutrialGround.fbx");
-	assert(hModel_ >= 0);
+	//hModel_ = Model::Load("tyutrialGround.fbx");
+	//assert(hModel_ >= 0);
 	CsvReader csv;
-	csv.Load("Stage00.csv");
-	//csv.Load("Stage01.csv");
+	csv.Load(stageCsvFileName[stageNum_]);
 	int w = csv.GetWidth();
 	int h = csv.GetHeight();
 	for (int cy = 0; cy < h; cy++)
@@ -58,7 +61,7 @@ void Stage::Initialize()
 				data.start = tpos.position_;//レイの発射位置
 				data.start.y = rayStart;
 				data.dir = XMFLOAT3(0, -1, 0);//レイの方向
-				Model::RayCast(hModel_, &data);//レイを発射
+				Model::RayCast(hModels_[stageNum_], &data);//レイを発射
 
 				//レイが当たったら
 				if (data.hit)
@@ -95,6 +98,8 @@ void Stage::Initialize()
 		}
 	}
 	OutArea* outArea = Instantiate<OutArea>(this);
+	outArea->SetModelNum(stageNum_);
+	//Instantiate<OutArea>(this);
 }
 
 void Stage::Update()
@@ -103,13 +108,10 @@ void Stage::Update()
 
 void Stage::Draw()
 {
-	//for(int i = 0; i < hModels_.size();i++)
-	//{
-	//	Model::SetTransform(hModels_[i], transform_);
-	//	Model::Draw(hModels_[i]);
-	//}
-	Model::SetTransform(hModel_, transform_);
-	Model::Draw(hModel_);
+	Model::SetTransform(hModels_[stageNum_], transform_);
+	Model::Draw(hModels_[stageNum_]);
+	//Model::SetTransform(hModel_, transform_);
+	//Model::Draw(hModel_);
 }
 
 void Stage::Release()
