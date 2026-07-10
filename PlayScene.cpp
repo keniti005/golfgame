@@ -1,5 +1,4 @@
 #include "PlayScene.h"
-#include "Player.h"
 #include "Stage.h"
 #include "Goal.h"
 #include "UI.h"
@@ -18,7 +17,6 @@ PlayScene::~PlayScene()
 
 void PlayScene::Initialize()
 {
-	Instantiate<Player>(this);
 	Instantiate<Stage>(this);
 	Instantiate<UI>(this);
 	Instantiate<GolfClub>(this);

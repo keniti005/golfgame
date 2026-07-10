@@ -13,9 +13,13 @@ public:
     void Draw() override;
     void Release() override;
     int GetModelHandle() const { return hModels_[stageNum_]; }
+	int GetCsvWidth() const { return csvWidth_; }
+	int GetCsvHeight() const { return csvHeight_; }
 private:
     int stageNum_;
     std::vector<int> hModels_;
     int hModel_;
+	int csvWidth_;
+	int csvHeight_;
 };
 

@@ -12,8 +12,8 @@
 
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
-	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), csvSenterVal_{ 0.0f,0.0f,0.0f }
-	, camTargetNow_(PLAYER), turns_(0), respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false)
+	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
+	, turns_(0), respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -24,28 +24,12 @@ Player::~Player()
 
 void Player::Initialize()
 {
+	//Instantiate<GolfClub>(this);
 	transform_.scale_.x = 1.0f;
 	transform_.scale_.y = 1.0f;
 	transform_.scale_.z = 1.0f;
 	hModel_ = Model::Load("bollPlayer.fbx");
 	assert(hModel_ >= 0);
-	CsvReader csv;
-	csv.Load("Stage00.csv");
-	int w = csv.GetWidth();
-	int h = csv.GetHeight();
-	for (int y = 0; y < h; y++)
-	{
-		for (int x = 0; x < w; x++)
-		{
-			if (csv.GetValue(x, y) == 11)
-			{
-				transform_.position_.x = (10.0f * x);
-				transform_.position_.z = -(10.0f * y);
-			}
-		}
-	}
-	csvSenterVal_.x = w / 2.0f;
-	csvSenterVal_.z = h / 2.0f;
 
 	//コリジョン判定を設定
 	SphereCollider* collicion = new SphereCollider(XMFLOAT3(0.0f,transform_.scale_.y / 2.0f,0.0f),0.5f);
@@ -318,7 +302,8 @@ void Player::Update()
 	HitRayCast(hStageModel);
 
 #endif
-
+	int csvSenterX = pStage->GetCsvWidth() / 2;
+	int csvSenterZ = pStage->GetCsvHeight() / 2;
 	XMVECTOR vCam;
 	XMFLOAT3 camPos;
 	XMFLOAT3 CamTarget;
@@ -337,10 +322,10 @@ void Player::Update()
 		break;
 	case STAGESENTER://ステージを上から見た視点
 		camPosY = 300.0f;
-		vCam = { 10.0f * csvSenterVal_.x,camPosY,-10.0f * csvSenterVal_.z,0.0f };
+		vCam = { 10.0f * csvSenterX,camPosY,-10.0f * csvSenterZ,0.0f };
 		XMStoreFloat3(&camPos, vCam);
 		Camera::SetPosition(camPos);
-		CamTarget = XMFLOAT3(10.0f * csvSenterVal_.x, 0.0f, (-10.0f + 1.0f) * csvSenterVal_.z);
+		CamTarget = XMFLOAT3(10.0f * csvSenterX, 0.0f, (-10.0f + 1.0f) * csvSenterZ);
 		Camera::SetTarget(CamTarget);
 		break;
 	default:

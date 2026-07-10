@@ -161,7 +161,7 @@ void UI::Draw()
 	{
 		tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	}
-	DrawTutorialText(0, 0.1f, 0.1f);
+	//DrawTutorialText(0, 0.1f, 0.1f);
 }
 
 void UI::DrawTutorialText(int textPictIndex, float x, float y)

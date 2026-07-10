@@ -44,7 +44,6 @@ private:
     int hModel_;
     std::vector<float> powerRate_;
     int rangeNum_;
-    MyStruct csvSenterVal_;//ステージオブジェトの中央の値
     MyStruct velocity_;
 	XMFLOAT3 respawnPos_;//リスポーン地点
     int turns_;

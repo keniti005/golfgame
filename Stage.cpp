@@ -1,5 +1,6 @@
 #include "Stage.h"
 #include "Engine/Model.h"
+#include "Player.h"
 #include "Tree.h"
 #include "LakeArea.h"
 #include "SandArea.h"
@@ -49,16 +50,25 @@ void Stage::Initialize()
 	{
 		for (int cx = 0; cx < w; cx++)
 		{
-			if (csv.GetValue(cx, cy) == 1)
+			if (csv.GetValue(cx, cy) == 11)//プレイヤー
+			{
+				Player* player = Instantiate<Player>(this);
+				Transform tPlayerPos;
+				tPlayerPos.position_.x = (10.0f * cx + player->GetScale().x);
+				tPlayerPos.position_.y = 0.0f;
+				tPlayerPos.position_.z = -(10.0f * cy + player->GetScale().z);
+				player->SetPosition(tPlayerPos.position_);
+			}
+			else if (csv.GetValue(cx, cy) == 1)
 			{
 				Tree* tree = Instantiate<Tree>(this);
-				Transform tpos;
-				tpos.position_.x = (10.0f * cx + tree->GetScale().x);
-				tpos.position_.y = 0.0f;
-				tpos.position_.z = -(10.0f * cy + tree->GetScale().z);
+				Transform tTreePos;
+				tTreePos.position_.x = (10.0f * cx + tree->GetScale().x);
+				tTreePos.position_.y = 0.0f;
+				tTreePos.position_.z = -(10.0f * cy + tree->GetScale().z);
 				RayCastData data;
 				float rayStart = 20.0f;
-				data.start = tpos.position_;//レイの発射位置
+				data.start = tTreePos.position_;//レイの発射位置
 				data.start.y = rayStart;
 				data.dir = XMFLOAT3(0, -1, 0);//レイの方向
 				Model::RayCast(hModels_[stageNum_], &data);//レイを発射
@@ -67,10 +77,9 @@ void Stage::Initialize()
 				if (data.hit)
 				{
 					//その分位置を下げる
-					tpos.position_.y = -data.dist + data.start.y;
+					tTreePos.position_.y = -data.dist + data.start.y;
 				}
-				//tree->SetPosition(tposX, 0.0f, tposZ);
-				tree->SetPosition(tpos.position_);
+				tree->SetPosition(tTreePos.position_);
 			}
 			else if (csv.GetValue(cx, cy) == 10)
 			{
@@ -82,24 +91,28 @@ void Stage::Initialize()
 			else if (csv.GetValue(cx, cy) == 21)
 			{
 				LakeArea* lakeArea = Instantiate<LakeArea>(this);
-				float aposX = (10.0f * cx + lakeArea->GetScale().x);
-				float aposY = 0.3f;
-				float aposZ = -(10.0f * cy + lakeArea->GetScale().z);
-				lakeArea->SetPosition(aposX, aposY, aposZ);
+				Transform tLakePos;
+				tLakePos.position_.x = (10.0f * cx + lakeArea->GetScale().x);
+				tLakePos.position_.y = 0.3f;
+				tLakePos.position_.z = -(10.0f * cy + lakeArea->GetScale().z);
+				lakeArea->SetPosition(tLakePos.position_);
 			}
 			else if (csv.GetValue(cx, cy) == 22)
 			{
 				SandArea* sandArea = Instantiate<SandArea>(this);
-				float sposX = (10.0f * cx + sandArea->GetScale().x);
-				float sposY = 0.3f;
-				float sposZ = -(10.0f * cy + sandArea->GetScale().z);
-				sandArea->SetPosition(sposX, sposY, sposZ);
+				Transform tSandPos;
+				tSandPos.position_.x = (10.0f * cx + sandArea->GetScale().x);
+				tSandPos.position_.y = 0.3f;
+				tSandPos.position_.z = -(10.0f * cy + sandArea->GetScale().z);
+				sandArea->SetPosition(tSandPos.position_);	
 			}
 		}
 	}
 	OutArea* outArea = Instantiate<OutArea>(this);
 	outArea->SetModelNum(stageNum_);
 	//Instantiate<OutArea>(this);
+	csvWidth_ = w;
+	csvHeight_ = h;
 }
 
 void Stage::Update()
