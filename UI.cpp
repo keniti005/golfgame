@@ -36,14 +36,22 @@ void UI::Initialize()
 	{
 		assert(hClubPict_[i] >= 0);
 	}
-	/*メモ
-	  文字が歪んで見えたのは画像の比率が悪かった
-	  画像を編集して比率を正しく直す
-	*/
 
 	//チュートリアルのテキスト画像を読み込む
+	hTutorialPict_.push_back(Image::Load("tutorialText_00.png"));
 	hTutorialPict_.push_back(Image::Load("tutorialText_01.png"));
 	hTutorialPict_.push_back(Image::Load("tutorialText_02.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_03.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_04.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_05.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_06.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_07.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_08.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_09.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_10.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_11.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_12.png"));
+
 	for (int i = 0; i < hTutorialPict_.size(); i++)
 	{
 		assert(hTutorialPict_[i] >= 0);
@@ -161,7 +169,7 @@ void UI::Draw()
 	{
 		tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	}
-	//DrawTutorialText(0, 0.1f, 0.1f);
+	DrawTutorialText(0, 0.1f, 0.1f);
 }
 
 void UI::DrawTutorialText(int textPictIndex, float x, float y)
