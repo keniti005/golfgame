@@ -15,7 +15,7 @@ public:
 	void Draw() override;
 	void Release() override;
 private:
-	void DrawTutorialText(int tutorialIndex,float x, float y);
+	void DrawTutorialText(int tutorialIndex,int x, int y);
 	Transform SetPicturePos(int x, int y);
 
 	std::vector<int> hMetaPict_;

@@ -5,6 +5,7 @@
 #include "GolfClub.h"
 #include "Engine/SceneManager.h"
 #include "Engine/Global.h"
+#include "Engine/Input.h"
 
 PlayScene::PlayScene(GameObject* parent)
 	:GameObject(parent,"PlayScene")
@@ -38,6 +39,12 @@ void PlayScene::Update()
 			SceneManager* scene = (SceneManager*)FindObject("SceneManager");
 			scene->ChangeScene(SCENE_ID_RESULT);
 		}
+	}
+
+	if (Input::IsKeyDown(DIK_P))
+	{
+		SceneManager* scene = (SceneManager*)FindObject("SceneManager");
+		scene->ChangeScene(SCENE_ID_RESULT);
 	}
 }
 

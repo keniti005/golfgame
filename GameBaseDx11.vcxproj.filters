@@ -24,7 +24,7 @@
       <UniqueIdentifier>{47a6a3f5-8cfd-436b-8d58-beccd108f3f3}</UniqueIdentifier>
       <Extensions>hlsl</Extensions>
     </Filter>
-    <Filter Include="Area">
+    <Filter Include="02Shader\Area">
       <UniqueIdentifier>{9f7ee64d-1537-4cf2-b689-79170fa955af}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -107,10 +107,10 @@
     <ClCompile Include="UI.cpp" />
     <ClCompile Include="ResultScene.cpp" />
     <ClCompile Include="LakeArea.cpp">
-      <Filter>Area</Filter>
+      <Filter>02Shader\Area</Filter>
     </ClCompile>
     <ClCompile Include="SandArea.cpp">
-      <Filter>Area</Filter>
+      <Filter>02Shader\Area</Filter>
     </ClCompile>
     <ClCompile Include="GolfClub.cpp" />
     <ClCompile Include="OutArea.cpp" />
@@ -194,10 +194,10 @@
     <ClInclude Include="UI.h" />
     <ClInclude Include="ResultScene.h" />
     <ClInclude Include="LakeArea.h">
-      <Filter>Area</Filter>
+      <Filter>02Shader\Area</Filter>
     </ClInclude>
     <ClInclude Include="SandArea.h">
-      <Filter>Area</Filter>
+      <Filter>02Shader\Area</Filter>
     </ClInclude>
     <ClInclude Include="GolfClub.h" />
     <ClInclude Include="OutArea.h" />

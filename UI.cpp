@@ -169,21 +169,17 @@ void UI::Draw()
 	{
 		tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	}
-	DrawTutorialText(0, 0.1f, 0.1f);
+	DrawTutorialText(0, 150, 100);
 }
 
-void UI::DrawTutorialText(int textPictIndex, float x, float y)
+void UI::DrawTutorialText(int textPictIndex, int x, int y)
 {
 	if (textPictIndex < 0 || textPictIndex >= hTutorialPict_.size())
 	{
 		return;
 	}
 
-	Transform tTutorial;
-	tTutorial.position_.x = x;
-	tTutorial.position_.y = y;
-	tTutorial.position_.z = 0.0f;
-
+	Transform tTutorial = SetPicturePos(x, y);
 	Image::SetTransform(hTutorialPict_[textPictIndex], tTutorial);
 	Image::Draw(hTutorialPict_[textPictIndex]);
 }
