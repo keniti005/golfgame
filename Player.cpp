@@ -13,7 +13,7 @@
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
 	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, turns_(0), respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false)
+	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -93,7 +93,6 @@ void Player::Update()
 		{
 			pushKeyRock = true;
 			pGolfClub->IsAnimStart(true);
-			turns_++;//ターン数加算
 		}
 		if (pGolfClub->GetAnimEnd())//アニメーションが終わったら打つ
 		{
@@ -414,16 +413,6 @@ bool Player::HitAreaRayCast(int hModel)
 
 void Player::Save()
 {
-	std::ofstream ofs("saveData.txt");
-	if (ofs.is_open())
-	{
-		ofs << "テストだよ" << std::endl;
-	}
-	else
-	{
-		OutputDebugStringA("ファイルが開けません");
-	}
-	ofs.close();
 }
 
 void Player::ChangeCamera()

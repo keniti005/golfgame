@@ -114,6 +114,7 @@
     </ClCompile>
     <ClCompile Include="GolfClub.cpp" />
     <ClCompile Include="OutArea.cpp" />
+    <ClCompile Include="Data.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Engine\BoxCollider.h">
@@ -201,6 +202,7 @@
     </ClInclude>
     <ClInclude Include="GolfClub.h" />
     <ClInclude Include="OutArea.h" />
+    <ClInclude Include="Data.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Assets\Shader\Simple2D.hlsl">

@@ -42,7 +42,7 @@ void GolfClub::Update()
 	float dt = deltaTime();
 	int startFrame = 0;
 	int endFrame = 300;
-	int animSpeed = 2;
+	float animSpeed = 2.0f;
 	if (!(pPlayer->IsShoot()))
 	{
 		transform_.position_ = pPlayer->GetPosition();

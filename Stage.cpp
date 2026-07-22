@@ -10,7 +10,7 @@
 #include <string>
 
 Stage::Stage(GameObject* parent)
-	:GameObject(parent, "Stage"), hModel_(-1), stageNum_(0)
+	:GameObject(parent, "Stage"), hModel_(-1), stageNum_(0), data_(nullptr)
 {
 }
 
@@ -20,6 +20,12 @@ Stage::~Stage()
 
 void Stage::Initialize()
 {
+	data_ = (Data*)FindObject("Data");
+	if (data_ != nullptr)
+	{
+		data_->StageNextLoad(stageNum_);
+	}
+
 	transform_.scale_.x = 1.0f;
 	transform_.scale_.y = 1.0f;
 	transform_.scale_.z = 1.0f;
@@ -28,11 +34,10 @@ void Stage::Initialize()
 		"tyutrialGround.fbx",
 		"ground.fbx"
 	};
-	for (int i = 0; i < stageFileName.size(); i++)
-	{
-		hModels_.push_back(Model::Load(stageFileName[i]));
-		assert(hModels_[i] >= 0);
-	}
+
+	hModels_.push_back(Model::Load(stageFileName[stageNum_]));
+	assert(hModels_[stageNum_] >= 0);
+
 
 	std::vector<std::string> stageCsvFileName =
 	{
@@ -129,4 +134,8 @@ void Stage::Draw()
 
 void Stage::Release()
 {
+	if (data_ != nullptr)
+	{
+		data_->StageNumSave(stageNum_);
+	}
 }

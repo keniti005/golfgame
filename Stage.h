@@ -1,6 +1,7 @@
 #pragma once
 #include "Engine/GameObject.h"
 #include <vector>
+#include "Data.h"
 
 class Stage :
     public GameObject
@@ -16,6 +17,7 @@ public:
 	int GetCsvWidth() const { return csvWidth_; }
 	int GetCsvHeight() const { return csvHeight_; }
 private:
+    Data* data_;
     int stageNum_;
     std::vector<int> hModels_;
     int hModel_;

@@ -33,8 +33,6 @@ public:
     void SetRange(int range);
     CAMERA CameraMode() const { return camTargetNow_; }
     void Save();
-
-    int GetTurns() const { return turns_; }
     
 private:
     void ChangeCamera();
@@ -46,7 +44,6 @@ private:
     int rangeNum_;
     MyStruct velocity_;
 	XMFLOAT3 respawnPos_;//リスポーン地点
-    int turns_;
 
     float mass_;//質量
     float force_;//力
