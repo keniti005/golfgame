@@ -1,6 +1,7 @@
 #include "TitleScene.h"
 #include "Engine/Input.h"
 #include "Engine/SceneManager.h"
+#include "Data.h"
 #include <string>
 
 //コンストラクタ
@@ -23,6 +24,8 @@ void TitleScene::Update()
 	{
 		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
 		sceneManager->ChangeScene(SCENE_ID_PLAY);
+		Data* data = (Data*)FindObject("Data");
+		data->StageNumSave(0);
 	}
 }
 

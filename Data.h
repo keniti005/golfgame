@@ -13,13 +13,17 @@ public:
 	void Release() override;
 
 	void StageNumSave(int Index);
-	void StageNextLoad(int Index);
+	void SetMaxStage(int Index);
+	void NextStage();
+	int StageLoad();
 
 	void ResultSave(float time, int turn);
 	void ResultLoad(float time, int turn);
 private:
 	int stageDataNum_;
+	int stageDataMaxNum_;
 
 	float timeData_;
 	int turnData_;
+	bool tutorialFlag_;
 };

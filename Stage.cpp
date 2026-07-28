@@ -23,7 +23,7 @@ void Stage::Initialize()
 	data_ = (Data*)FindObject("Data");
 	if (data_ != nullptr)
 	{
-		data_->StageNextLoad(stageNum_);
+		stageNum_ = data_->StageLoad();
 	}
 
 	transform_.scale_.x = 1.0f;
@@ -34,10 +34,11 @@ void Stage::Initialize()
 		"tyutrialGround.fbx",
 		"ground.fbx"
 	};
-
-	hModels_.push_back(Model::Load(stageFileName[stageNum_]));
-	assert(hModels_[stageNum_] >= 0);
-
+	for (int i = 0; i < stageFileName.size();i++)
+	{
+		hModels_.push_back(Model::Load(stageFileName[i]));
+		assert(hModels_[i] >= 0);
+	}
 
 	std::vector<std::string> stageCsvFileName =
 	{
@@ -49,11 +50,11 @@ void Stage::Initialize()
 	//assert(hModel_ >= 0);
 	CsvReader csv;
 	csv.Load(stageCsvFileName[stageNum_]);
-	int w = csv.GetWidth();
-	int h = csv.GetHeight();
-	for (int cy = 0; cy < h; cy++)
+	const int COLUMN = csv.GetWidth();
+	const int ROW = csv.GetHeight();
+	for (int cy = 0; cy < ROW; cy++)
 	{
-		for (int cx = 0; cx < w; cx++)
+		for (int cx = 0; cx < COLUMN; cx++)
 		{
 			if (csv.GetValue(cx, cy) == 11)//ƒvƒŒƒCƒ„[
 			{
@@ -116,8 +117,9 @@ void Stage::Initialize()
 	OutArea* outArea = Instantiate<OutArea>(this);
 	outArea->SetModelNum(stageNum_);
 	//Instantiate<OutArea>(this);
-	csvWidth_ = w;
-	csvHeight_ = h;
+	csvWidth_ = COLUMN;
+	csvHeight_ = ROW;
+	data_->SetMaxStage(hModels_.size() - 1);
 }
 
 void Stage::Update()

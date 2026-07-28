@@ -2,6 +2,7 @@
 #include "Player.h"
 #include "Engine/Input.h"
 #include "Engine/SceneManager.h"
+#include "Data.h"
 #include <string>
 
 //コンストラクタ
@@ -20,10 +21,16 @@ void ResultScene::Initialize()
 //更新
 void ResultScene::Update()
 {
+	SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
+	Data* data = (Data*)FindObject("Data");
+	if (Input::IsKey(DIK_T))
+	{
+		sceneManager->ChangeScene(SCENE_ID_TITLE);
+	}
 	if (Input::IsKey(DIK_SPACE))
 	{
-		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
-		sceneManager->ChangeScene(SCENE_ID_TITLE);
+		sceneManager->ChangeScene(SCENE_ID_PLAY);
+		data->NextStage();
 	}
 }
 
