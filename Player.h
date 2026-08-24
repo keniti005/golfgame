@@ -34,6 +34,7 @@ public:
     CAMERA CameraMode() const { return camTargetNow_; }
     int GetTurns() { return turns_; }
     void Save();
+    void SetMoveRock_(bool rock);//true‚Åon,false‚Åoff
     
 private:
     void ChangeCamera();
@@ -60,6 +61,7 @@ private:
 	bool isLakeAreaHit_;
 	bool isSandAreaHit_;
     bool isOutAreaHit_;
+	bool moveRock_;//ƒL[‚ğ‰Ÿ‚µ‚½‚©‚Ç‚¤‚©
     CAMERA camTargetNow_;
 };
 

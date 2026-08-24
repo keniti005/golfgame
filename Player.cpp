@@ -3,6 +3,7 @@
 #include "Goal.h"
 #include "GolfClub.h"
 #include "OutArea.h"
+#include "UI.h"
 #include "Engine/Input.h"
 #include "Engine/Camera.h"
 #include "Engine/CsvReader.h"
@@ -13,7 +14,7 @@
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
 	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false)
+	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), moveRock_(false), turns_(0)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -43,20 +44,26 @@ void Player::Initialize()
 
 void Player::Update()
 {
-	if (Input::IsKeyDown(DIK_M))
+	UI* pUI = (UI*)FindObject("UI");
+	if (Input::IsKeyDown(DIK_SPACE))
+	{
+		pUI->SetTutorialPhase(tutorialPhase_ + 1);
+	}
+
+	if (Input::IsKeyDown(DIK_M) && !(moveRock_))
 	{
 		ChangeCamera();
 	}
-	if (Input::IsKey(DIK_RIGHT))
+	if (Input::IsKey(DIK_RIGHT) && !(moveRock_))
 	{
 		transform_.rotate_.y += 1.2f;
 	}
-	if (Input::IsKey(DIK_LEFT))
+	if (Input::IsKey(DIK_LEFT) && !(moveRock_))
 	{
 		transform_.rotate_.y -= 1.2f;
 	}
 
-	if (Input::IsKey(DIK_1))
+	if (Input::IsKey(DIK_1) && !(moveRock_))
 	{
 		Save();
 	}
@@ -413,6 +420,11 @@ bool Player::HitAreaRayCast(int hModel)
 
 void Player::Save()
 {
+}
+
+void Player::SetMoveRock_(bool rock)
+{
+	
 }
 
 void Player::ChangeCamera()

@@ -14,6 +14,8 @@ public:
 	void Update() override;
 	void Draw() override;
 	void Release() override;
+
+	int tutorialPhase_;
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
 	Transform SetPicturePos(int x, int y);

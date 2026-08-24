@@ -7,7 +7,7 @@
 
 UI::UI(GameObject* parent)
 	:GameObject(parent, "UI"),clearText_("GameClear"),turnText_("trun:"),
-	pText_(nullptr), hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f)
+	pText_(nullptr), hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f), tutorialPhase_(0)
 {
 }
 
@@ -169,7 +169,19 @@ void UI::Draw()
 	{
 		tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	}
-	DrawTutorialText(0, 150, 100);
+
+	if (tutorialPhase_ == 1)
+	{
+		DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+		DrawTutorialText(1, 300, 200);
+		DrawTutorialText(2, 300, 300);
+	}
+	else if (tutorialPhase_ == 2)
+	{
+		DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+		DrawTutorialText(3, 300, 200);
+		DrawTutorialText(4, 300, 300);
+	}
 }
 
 void UI::DrawTutorialText(int textPictIndex, int x, int y)
