@@ -44,10 +44,10 @@ void Player::Initialize()
 
 void Player::Update()
 {
-	UI* pUI = (UI*)FindObject("UI");
+	//UI* pUI = (UI*)FindObject("UI");
 	if (Input::IsKeyDown(DIK_SPACE))
 	{
-		pUI->SetTutorialPhase(tutorialPhase_ + 1);
+		//pUI->SetTutorialPhase(tutorialPhase_ + 1);
 	}
 
 	if (Input::IsKeyDown(DIK_M) && !(moveRock_))

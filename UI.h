@@ -19,6 +19,7 @@ public:
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
 	Transform SetPicturePos(int x, int y);
+	Transform NextNumberPos(int x);
 
 	std::vector<int> hMetaPict_;
 	std::vector<int> hClubPict_;
@@ -26,7 +27,12 @@ private:
 	Transform tHitMeta;
 	Transform tArow;
 	Transform tClub;
+	Transform tTimerText;
+	Transform tNumberText;
 	int hArowPict_;
+	int hTextPict_;
+	int hTurnPict_;
+	int hTimerPict_;
 	float secondTimer_;
 	float minuteTimer_;
 	std::string clearText_;
