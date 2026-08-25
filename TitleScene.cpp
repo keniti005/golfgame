@@ -1,6 +1,8 @@
 #include "TitleScene.h"
 #include "Engine/Input.h"
 #include "Engine/SceneManager.h"
+#include "Engine/Image.h"
+#include "UI.h"
 #include "Data.h"
 #include <string>
 
@@ -32,9 +34,13 @@ void TitleScene::Update()
 //•`‰æ
 void TitleScene::Draw()
 {
-	std::string startString = ("Push SPACE Start");
-	pText_->Draw(64, 64, "TitleScene");
-	pText_->Draw((1280 / 2.0f) - startString.size() * 16 / 2.0f, (720 / 2.0f), startString.c_str());
+	UI* pUI = (UI*)FindObject("UI");
+	transform_ = pUI->SetPicturePos(Direct3D::screenWidth_ / 2.0f, Direct3D::screenHeight_ / 2.0f);
+	Image::SetTransform(Image::Load("TitlePict.png"),transform_);
+	Image::Draw(Image::Load("TitlePict.png"));
+	//std::string startString = ("Push SPACE Start");
+	//pText_->Draw(64, 64, "TitleScene");
+	//pText_->Draw((1280 / 2.0f) - startString.size() * 16 / 2.0f, (720 / 2.0f), startString.c_str());
 }
 
 //ŠJ•ú

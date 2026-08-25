@@ -100,6 +100,7 @@ void Player::Update()
 		{
 			pushKeyRock = true;
 			pGolfClub->IsAnimStart(true);
+			turns_++;//ターン数加算
 		}
 		if (pGolfClub->GetAnimEnd())//アニメーションが終わったら打つ
 		{

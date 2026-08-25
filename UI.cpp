@@ -72,14 +72,13 @@ void UI::Initialize()
 	tArow.position_.x = tHitMeta.position_.x + 0.11f;
 	tArow.position_.y = tHitMeta.position_.y - 0.3f;
 	tArow.position_.z = 0.0f;
+
 	//クラブUIの位置
 	tClub = SetPicturePos(1200, 50);
 
-	tNumberText = SetPicturePos(250, 50);
 	tTimerText = SetPicturePos(200, 50);
-	//tClub.position_.x = 0.85f;
-	//tClub.position_.y = 0.9f;
-	//tClub.position_.z = 0.0f;
+	tTurnText = SetPicturePos(200, 100);
+
 }
 
 void UI::Update()
@@ -160,6 +159,8 @@ void UI::Draw()
 	{
 		Image::SetTransform(hTimerPict_, tTimerText);//ターン数表示用のテキスト画像
 		Image::Draw(hTimerPict_);
+		Image::SetTransform(hTurnPict_, tTurnText);//ターン数表示用のテキスト画像
+		Image::Draw(hTurnPict_);
 		//60秒で1分に更新
 		if (secondTimer_ > 60.0f)
 		{
@@ -169,32 +170,34 @@ void UI::Draw()
 		//Image::SetTransform(hTextPict_, tNumberText);//タイマー表示用のテキスト画像
 		//Image::SetRect(hTextPict_, 25 * 0, 0, 25, 32);
 		//Image::Draw(hTextPict_);
-		//pText_->Draw(50, 50, (std::to_string(secondTimer_)).c_str());//タイマー表示
 		std::vector<int> timeNumber = {};
 
-		//timeNumber.push_back((int)minuteTimer_ / 10);//分の10の位
-		//timeNumber.push_back((int)minuteTimer_ % 10);//分の1の位
-
+		timeNumber.push_back((int)minuteTimer_ / 10);//分の10の位
+		timeNumber.push_back((int)minuteTimer_ % 10);//分の1の位
+		timeNumber.push_back(10);//:(コロン)の位置
 		timeNumber.push_back((int)secondTimer_ / 10);//秒の10の位
 		timeNumber.push_back((int)secondTimer_ % 10);//秒の1の位
 
-		for (int i = 0; i < 2; i++)
+		for (int i = 0; i < timeNumber.size(); i++)
 		{
-			Image::SetTransform(hTextPict_, tNumberText);//タイマー表示用のテキスト画像
+			Transform tTimeNumber = SetPicturePos(250 + 25 * i, 50);
+			Image::SetTransform(hTextPict_, tTimeNumber);
 			Image::SetRect(hTextPict_, 25 * timeNumber[i], 0, 25, 32);
 			Image::Draw(hTextPict_);
-
 		}
-		
-		//if (secondTimer_ < 10.0f)
-		//{
-		//	//pText_->Draw(50, 50, ("Time:" + std::to_string((int)minuteTimer_) + ":0" + std::to_string((int)secondTimer_)).c_str());//タイマー表示
-		//}
-		//else
-		//{
-		//	//pText_->Draw(50, 50, ("Time:" + std::to_string((int)minuteTimer_) + ":" + std::to_string((int)secondTimer_)).c_str());//タイマー表示
-		//}
-		//pText_->Draw(50, 100, (turnText_ + std::to_string(pPlayer->GetTurns())).c_str());//ターン数表示
+
+		std::vector<int> turnNumber = {};
+
+		turnNumber.push_back((int)pPlayer->GetTurns() / 10);//ターン数の10の位
+		turnNumber.push_back((int)pPlayer->GetTurns() % 10);//ターン数の1の位
+
+		for (int i = 0; i < turnNumber.size(); i++)
+		{
+			Transform tTurnNumber = SetPicturePos(250 + 25 * i, 100);
+			Image::SetTransform(hTextPict_, tTurnNumber);
+			Image::SetRect(hTextPict_, 25 * turnNumber[i], 0, 25, 32);
+			Image::Draw(hTextPict_);
+		}
 	}
 	if (pPlayer->IsShoot())//矢印の位置を初期化
 	{
@@ -244,10 +247,6 @@ Transform UI::SetPicturePos(int x, int y)
 	tmpTransform.position_.z = 0.0f;
 
 	return tmpTransform;
-}
-
-Transform UI::NextNumberPos(int x)
-{
 }
 
 void UI::Release()

@@ -16,10 +16,9 @@ public:
 	void Release() override;
 
 	int tutorialPhase_;
+	Transform SetPicturePos(int x, int y);
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
-	Transform SetPicturePos(int x, int y);
-	Transform NextNumberPos(int x);
 
 	std::vector<int> hMetaPict_;
 	std::vector<int> hClubPict_;
@@ -28,7 +27,7 @@ private:
 	Transform tArow;
 	Transform tClub;
 	Transform tTimerText;
-	Transform tNumberText;
+	Transform tTurnText;
 	int hArowPict_;
 	int hTextPict_;
 	int hTurnPict_;
