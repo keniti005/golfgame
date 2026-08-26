@@ -21,6 +21,9 @@ void PlayScene::Initialize()
 	Instantiate<Stage>(this);
 	Instantiate<UI>(this);
 	Instantiate<GolfClub>(this);
+
+	UI* pUI = (UI*)FindObject("UI");
+	pUI->SetSceneFlag(SCENE_ID_PLAY);
 }
 
 void PlayScene::Update()

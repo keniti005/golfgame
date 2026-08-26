@@ -17,8 +17,8 @@ public:
 	void NextStage();
 	int StageLoad();
 
-	void ResultSave(float time, int turn);
-	void ResultLoad(float time, int turn);
+	void ResultSave(float minuteTime, float secondTime, int turn);
+	void ResultLoad(float minuteTime, float secondTime, int turn);
 private:
 	int stageDataNum_;
 	int stageDataMaxNum_;

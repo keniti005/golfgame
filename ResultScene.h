@@ -1,6 +1,5 @@
 #pragma once
 #include "Engine/GameObject.h"
-#include "Engine/Text.h"
 
 //テストシーンを管理するクラス
 class ResultScene : public GameObject
@@ -22,5 +21,4 @@ public:
 	//開放
 	void Release() override;
 private:
-	Text* pText_;
 };

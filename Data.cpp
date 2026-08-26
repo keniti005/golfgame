@@ -49,14 +49,15 @@ int Data::StageLoad()
 	return stageDataNum_;
 }
 
-void Data::ResultSave(float time, int turn)
+void Data::ResultSave(float minuteTime, float secondTime, int turn)
 {
-	timeData_ = time;
+	timeData_ = minuteTime * 60 + secondTime;
 	turnData_ = turn;
 }
 
-void Data::ResultLoad(float time, int turn)
+void Data::ResultLoad(float minuteTime, float secondTime, int turn)
 {
-	time = timeData_;
+	minuteTime = timeData_ / 60;
+	secondTime = timeData_ - (minuteTime * 60);
 	turn = turnData_;
 }

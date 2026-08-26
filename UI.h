@@ -1,6 +1,7 @@
 #pragma once
 #include "Engine/GameObject.h"
 #include "Engine/Text.h"
+#include "Engine/SceneManager.h"
 #include <vector>
 #include <string>
 
@@ -17,8 +18,13 @@ public:
 
 	int tutorialPhase_;
 	Transform SetPicturePos(int x, int y);
+	void SetSceneFlag(SCENE_ID sceneID) { sceneID_ = sceneID; }
+
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
+
+	std::vector<int> timeNum_;
+	std::vector<int> turnNum_;
 
 	std::vector<int> hMetaPict_;
 	std::vector<int> hClubPict_;
@@ -32,10 +38,19 @@ private:
 	int hTextPict_;
 	int hTurnPict_;
 	int hTimerPict_;
+
+	int hTitlePict_;
+
+	int hResultPict_;
+	int hResultTimer_;
+	int hResultTurn_;
+
 	float secondTimer_;
 	float minuteTimer_;
+	int turns_;
 	std::string clearText_;
 	std::string turnText_;
 	Text* pText_;
+	SCENE_ID sceneID_;
 };
 
