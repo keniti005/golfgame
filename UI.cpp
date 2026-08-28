@@ -9,7 +9,8 @@
 UI::UI(GameObject* parent)
 	:GameObject(parent, "UI"),clearText_("GameClear"),turnText_("trun:"),
 	pText_(nullptr), hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f), tutorialPhase_(0),
-	sceneID_(SCENE_ID_TITLE)
+	hTimerPict_(-1), hTurnPict_(-1), hTitlePict_(-1), hResultPict_(-1), hResultTimer_(-1), hResultTurn_(-1),
+	sceneID_(SCENE_ID_TITLE), turns_(0)
 {
 }
 
@@ -22,82 +23,79 @@ void UI::Initialize()
 	pText_ = new Text();
 	pText_->Initialize();
 
-	if (sceneID_ == SCENE_ID_TITLE)
+	hTitlePict_ = Image::Load("TitlePict.png");
+	assert(hTitlePict_ >= 0);
+
+
+	hMetaPict_.push_back(Image::Load("hitMeta.png"));
+	hMetaPict_.push_back(Image::Load("hitMetaFrame.png"));
+	for (int i = 0; i < hMetaPict_.size(); i++)
 	{
-		hTitlePict_ = Image::Load("TitlePict.png");
-		assert(hTitlePict_ >= 0);
+		assert(hMetaPict_[i] >= 0);
 	}
-	else if (sceneID_ == SCENE_ID_PLAY)
+
+	hArowPict_ = (Image::Load("Arow.png"));
+	assert(hArowPict_ >= 0);
+
+	hClubPict_.push_back(Image::Load("ironClubUI.png"));
+	hClubPict_.push_back(Image::Load("woodenClubUI.png"));
+	hClubPict_.push_back(Image::Load("smallClubUI.png"));
+	for (int i = 0; i < hClubPict_.size(); i++)
 	{
-		hMetaPict_.push_back(Image::Load("hitMeta.png"));
-		hMetaPict_.push_back(Image::Load("hitMetaFrame.png"));
-		for (int i = 0; i < hMetaPict_.size(); i++)
-		{
-			assert(hMetaPict_[i] >= 0);
-		}
-
-		hArowPict_ = (Image::Load("Arow.png"));
-		assert(hArowPict_ >= 0);
-
-		hClubPict_.push_back(Image::Load("ironClubUI.png"));
-		hClubPict_.push_back(Image::Load("woodenClubUI.png"));
-		hClubPict_.push_back(Image::Load("smallClubUI.png"));
-		for (int i = 0; i < hClubPict_.size(); i++)
-		{
-			assert(hClubPict_[i] >= 0);
-		}
-
-		//チュートリアルのテキスト画像を読み込む
-		hTutorialPict_.push_back(Image::Load("tutorialText_00.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_01.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_02.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_03.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_04.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_05.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_06.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_07.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_08.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_09.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_10.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_11.png"));
-		hTutorialPict_.push_back(Image::Load("tutorialText_12.png"));
-
-		for (int i = 0; i < hTutorialPict_.size(); i++)
-		{
-			assert(hTutorialPict_[i] >= 0);
-		}
-
-		hTurnPict_ = Image::Load("TurnText.png");
-		assert(hTurnPict_ >= 0);
-		hTimerPict_ = Image::Load("TimeText.png");
-		assert(hTimerPict_ >= 0);
-		hTextPict_ = Image::Load("Text.png");
-		assert(hTextPict_ >= 0);
-
-		//メータの位置
-		tHitMeta.position_.x = 0.2f;
-		tHitMeta.position_.y = 0.2f;
-		tHitMeta.position_.z = 0.0f;
-		//メータの矢印の位置
-		tArow.position_.x = tHitMeta.position_.x + 0.11f;
-		tArow.position_.y = tHitMeta.position_.y - 0.3f;
-		tArow.position_.z = 0.0f;
-
-		//クラブUIの位置
-		tClub = SetPicturePos(1200, 50);
-
-		tTimerText = SetPicturePos(200, 50);
-		tTurnText = SetPicturePos(200, 100);
+		assert(hClubPict_[i] >= 0);
 	}
-	else if (SCENE_ID_RESULT)
+
+	//チュートリアルのテキスト画像を読み込む
+	hTutorialPict_.push_back(Image::Load("tutorialText_00.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_01.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_02.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_03.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_04.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_05.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_06.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_07.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_08.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_09.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_10.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_11.png"));
+	hTutorialPict_.push_back(Image::Load("tutorialText_12.png"));
+
+	for (int i = 0; i < hTutorialPict_.size(); i++)
 	{
-		hResultPict_ = Image::Load("ResultPict.png");
-		assert(hResultPict_ >= 0);
-		hResultTimer_ = Image::Load("ResultTimerText.png");
-		assert(hResultTimer_ >= 0);
-		hResultTurn_ = Image::Load("ResultTurnText.png");
-		assert(hResultTurn_ >= 0);
+		assert(hTutorialPict_[i] >= 0);
 	}
+
+	hTurnPict_ = Image::Load("TurnText.png");
+	assert(hTurnPict_ >= 0);
+	hTimerPict_ = Image::Load("TimeText.png");
+	assert(hTimerPict_ >= 0);
+	hTextPict_ = Image::Load("Text.png");
+	assert(hTextPict_ >= 0);
+
+	//メータの位置
+	tHitMeta.position_.x = 0.2f;
+	tHitMeta.position_.y = 0.2f;
+	tHitMeta.position_.z = 0.0f;
+	//メータの矢印の位置
+	tArow.position_.x = tHitMeta.position_.x + 0.11f;
+	tArow.position_.y = tHitMeta.position_.y - 0.3f;
+	tArow.position_.z = 0.0f;
+
+	//クラブUIの位置
+	tClub = SetPicturePos(1200, 50);
+
+	tTimerText = SetPicturePos(200, 50);
+	tTurnText = SetPicturePos(200, 100);
+
+	timeNum_ = { 0,0,10,0,0 };//初期値は00:00
+	turnNum_ = { 0,0 };//初期値は00
+
+	hResultPict_ = Image::Load("ResultPict.png");
+	assert(hResultPict_ >= 0);
+	hResultTimer_ = Image::Load("ResultTimerText.png");
+	assert(hResultTimer_ >= 0);
+	hResultTurn_ = Image::Load("ResultTurnText.png");
+	assert(hResultTurn_ >= 0);
 }
 
 void UI::Update()
@@ -152,6 +150,7 @@ void UI::Draw()
 	Player* pPlayer = (Player*)FindObject("Player");
 	Goal* pGoal = (Goal*)FindObject("Goal");
 	GolfClub* pGolfClub = (GolfClub*)FindObject("GolfClub");
+	Data* pData = (Data*)FindObject("Data");
 	if (sceneID_ == SCENE_ID_TITLE)
 	{
 		Transform tTitlePict = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
@@ -201,11 +200,16 @@ void UI::Draw()
 			//Image::SetRect(hTextPict_, 25 * 0, 0, 25, 32);
 			//Image::Draw(hTextPict_);
 
-			timeNum_.push_back((int)minuteTimer_ / 10);//分の10の位
-			timeNum_.push_back((int)minuteTimer_ % 10);//分の1の位
-			timeNum_.push_back(10);//:(コロン)の位置
-			timeNum_.push_back((int)secondTimer_ / 10);//秒の10の位
-			timeNum_.push_back((int)secondTimer_ % 10);//秒の1の位
+			timeNum_[0] = ((int)minuteTimer_ / 10);//分の10の位
+			timeNum_[1] = ((int)minuteTimer_ % 10);//分の1の位
+			timeNum_[3] = ((int)secondTimer_ / 10);//秒の10の位
+			timeNum_[4] = ((int)secondTimer_ % 10);//秒の1の位
+
+			//timeNum_.push_back((int)minuteTimer_ / 10);//分の10の位
+			//timeNum_.push_back((int)minuteTimer_ % 10);//分の1の位
+			//timeNum_.push_back(10);//:(コロン)の位置
+			//timeNum_.push_back((int)secondTimer_ / 10);//秒の10の位
+			//timeNum_.push_back((int)secondTimer_ % 10);//秒の1の位
 
 			for (int i = 0; i < timeNum_.size(); i++)
 			{
@@ -216,8 +220,11 @@ void UI::Draw()
 			}
 
 
-			turnNum_.push_back((int)pPlayer->GetTurns() / 10);//ターン数の10の位
-			turnNum_.push_back((int)pPlayer->GetTurns() % 10);//ターン数の1の位
+			//turnNum_.push_back(turns_ / 10);//ターン数の10の位
+			//turnNum_.push_back(turns_ % 10);//ターン数の1の位
+
+			turnNum_[0] = ((turns_ / 10));//ターン数の10の位
+			turnNum_[1] = ((turns_ % 10));//ターン数の1の位
 
 			for (int i = 0; i < turnNum_.size(); i++)
 			{
@@ -227,6 +234,11 @@ void UI::Draw()
 				Image::Draw(hTextPict_);
 			}
 		}
+		else
+		{
+			pData->ResultSave(minuteTimer_, secondTimer_, turns_);
+		}
+
 		if (pPlayer->IsShoot())//矢印の位置を初期化
 		{
 			tArow.position_.y = tHitMeta.position_.y - 0.3f;
@@ -245,11 +257,26 @@ void UI::Draw()
 			DrawTutorialText(4, 300, 300);
 		}
 	}
-	else if(sceneID_ == SCENE_ID_RESULT)
+	else if (sceneID_ == SCENE_ID_RESULT)
 	{
-		Transform tResultPict = SetPicturePos(Direct3D::screenWidth_ / 2,Direct3D::screenHeight_ / 2);
+		Transform tResultPict = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
 		Image::SetTransform(hResultPict_, tResultPict);
 		Image::Draw(hResultPict_);
+
+		Transform tResultTimer = SetPicturePos(Direct3D::screenWidth_ / 2, 200);
+		Image::SetTransform(hResultTimer_, tResultTimer);
+		Image::Draw(hResultTimer_);
+
+		Transform tResultTurn = SetPicturePos(Direct3D::screenWidth_ / 2, 300);
+		Image::SetTransform(hResultTurn_, tResultTurn);
+		Image::Draw(hResultTurn_);
+
+		for (int i = 0;i < timeNum_.size();i++)
+		{
+			Transform tTimer = SetPicturePos(Direct3D::screenWidth_ / 2 + 50 + 25 * i, 200);
+			Image::SetTransform(hTextPict_, tTimer);
+			Image::Draw(hTextPict_);
+		}
 	}
 }
 
@@ -286,9 +313,4 @@ Transform UI::SetPicturePos(int x, int y)
 
 void UI::Release()
 {
-	if (sceneID_ == SCENE_ID_PLAY)
-	{
-		Data* pData = (Data*)FindObject("Data");
-		pData->ResultSave(minuteTimer_, secondTimer_, turns_);
-	}
 }

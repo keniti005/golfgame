@@ -14,7 +14,7 @@
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
 	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), moveRock_(false), turns_(0)
+	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), moveRock_(false)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -44,7 +44,7 @@ void Player::Initialize()
 
 void Player::Update()
 {
-	//UI* pUI = (UI*)FindObject("UI");
+	UI* pUI = (UI*)FindObject("UI");
 	if (Input::IsKeyDown(DIK_SPACE))
 	{
 		//pUI->SetTutorialPhase(tutorialPhase_ + 1);
@@ -61,11 +61,6 @@ void Player::Update()
 	if (Input::IsKey(DIK_LEFT) && !(moveRock_))
 	{
 		transform_.rotate_.y -= 1.2f;
-	}
-
-	if (Input::IsKey(DIK_1) && !(moveRock_))
-	{
-		Save();
 	}
 
 	float dt = deltaTime();
@@ -100,6 +95,7 @@ void Player::Update()
 		{
 			pushKeyRock = true;
 			pGolfClub->IsAnimStart(true);
+			pUI->AddTurns();
 		}
 		if (pGolfClub->GetAnimEnd())//アニメーションが終わったら打つ
 		{
@@ -416,10 +412,6 @@ bool Player::HitAreaRayCast(int hModel)
 		}
 	}
 	return false;
-}
-
-void Player::Save()
-{
 }
 
 void Player::SetMoveRock_(bool rock)

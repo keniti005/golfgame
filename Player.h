@@ -32,8 +32,6 @@ public:
     bool IsShoot() const { return isShoot_; }
     void SetRange(int range);
     CAMERA CameraMode() const { return camTargetNow_; }
-    int GetTurns() { return turns_; }
-    void Save();
     void SetMoveRock_(bool rock);//trueでon,falseでoff
     
 private:
@@ -44,7 +42,6 @@ private:
     int hModel_;
     std::vector<float> powerRate_;
     int rangeNum_;
-    int turns_;
     MyStruct velocity_;
 	XMFLOAT3 respawnPos_;//リスポーン地点
 

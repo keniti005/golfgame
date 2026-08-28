@@ -19,6 +19,7 @@ public:
 	int tutorialPhase_;
 	Transform SetPicturePos(int x, int y);
 	void SetSceneFlag(SCENE_ID sceneID) { sceneID_ = sceneID; }
+	void AddTurns() { turns_++; }
 
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
