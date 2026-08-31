@@ -103,6 +103,7 @@ void UI::Update()
 	if (sceneID_ == SCENE_ID_PLAY)
 	{
 		Player* pPlayer = (Player*)FindObject("Player");
+		Goal* pGoal = (Goal*)FindObject("Goal");
 		float speed = 50.0f;
 		float dt = deltaTime();
 		/*パワー範囲
@@ -140,7 +141,10 @@ void UI::Update()
 				pPlayer->SetRange(1);
 			}
 		}
-		secondTimer_ += dt;
+		if (!(pGoal->IsGoal()))
+		{
+			secondTimer_ += dt;
+		}
 		//OutputDebugStringA(("timer:" + std::to_string(secondTimer_) + "\n").c_str());
 	}
 }
@@ -236,7 +240,7 @@ void UI::Draw()
 		}
 		else
 		{
-			pData->ResultSave(minuteTimer_, secondTimer_, turns_);
+ 			pData->ResultSave(minuteTimer_, secondTimer_, turns_);
 		}
 
 		if (pPlayer->IsShoot())//矢印の位置を初期化
@@ -259,6 +263,16 @@ void UI::Draw()
 	}
 	else if (sceneID_ == SCENE_ID_RESULT)
 	{
+		Data* pData = (Data*)FindObject("Data");
+		pData->ResultLoad(minuteTimer_, secondTimer_, turns_);
+		timeNum_[0] = ((int)minuteTimer_ / 10);//分の10の位
+		timeNum_[1] = ((int)minuteTimer_ % 10);//分の1の位
+		timeNum_[3] = ((int)secondTimer_ / 10);//秒の10の位
+		timeNum_[4] = ((int)secondTimer_ % 10);//秒の1の位
+
+		turnNum_[0] = turns_ / 10;//ターン数の10の位
+		turnNum_[1] = turns_ % 10;//ターン数の1の位
+
 		Transform tResultPict = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
 		Image::SetTransform(hResultPict_, tResultPict);
 		Image::Draw(hResultPict_);
@@ -275,6 +289,14 @@ void UI::Draw()
 		{
 			Transform tTimer = SetPicturePos(Direct3D::screenWidth_ / 2 + 50 + 25 * i, 200);
 			Image::SetTransform(hTextPict_, tTimer);
+			Image::SetRect(hTextPict_, 25 * timeNum_[i], 0, 25, 32);
+			Image::Draw(hTextPict_);
+		}
+		for (int i = 0;i < turnNum_.size();i++)
+		{
+			Transform tTurn = SetPicturePos(Direct3D::screenWidth_ / 2 + 50 + 25 * i, 300);
+			Image::SetTransform(hTextPict_, tTurn);
+			Image::SetRect(hTextPict_, 25 * turnNum_[i], 0, 25, 32);
 			Image::Draw(hTextPict_);
 		}
 	}

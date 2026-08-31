@@ -46,6 +46,7 @@ void PlayScene::Update()
 
 	if (Input::IsKeyDown(DIK_P))
 	{
+		pGoal->SetGoalFlag(true);
 		SceneManager* scene = (SceneManager*)FindObject("SceneManager");
 		scene->ChangeScene(SCENE_ID_RESULT);
 	}

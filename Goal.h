@@ -15,6 +15,8 @@ public:
     void OnCollision(GameObject* pTarget) override;
     int GetModelHandle();
     bool IsGoal() { return isGoal_; }
+
+	bool SetGoalFlag(bool flag) { isGoal_ = flag; return isGoal_; }//ゴールフラグをセットする（デバッグ用）
 private:
     std::vector<int> hModels_;
     std::vector<std::string> fileName_;

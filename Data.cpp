@@ -55,9 +55,9 @@ void Data::ResultSave(float minuteTime, float secondTime, int turn)
 	turnData_ = turn;
 }
 
-void Data::ResultLoad(float minuteTime, float secondTime, int turn)
+void Data::ResultLoad(float& minuteTime, float& secondTime, int& turn)
 {
 	minuteTime = timeData_ / 60;
-	secondTime = timeData_ - (minuteTime * 60);
+	secondTime = timeData_ - ((int)minuteTime * 60);
 	turn = turnData_;
 }
