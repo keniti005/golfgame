@@ -30,7 +30,7 @@ void PlayScene::Update()
 {
 	static float goalTimer = 0.0f;
 	float dt = deltaTime();
-
+	SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
 	Goal* pGoal = (Goal*)FindObject("Goal");
 	if (pGoal->IsGoal())
 	{
@@ -39,16 +39,14 @@ void PlayScene::Update()
 		if (goalTimer >= 5.0f)
 		{
 			goalTimer = 0.0f;
-			SceneManager* scene = (SceneManager*)FindObject("SceneManager");
-			scene->ChangeScene(SCENE_ID_RESULT);
+			sceneManager->ChangeScene(SCENE_ID_RESULT);
 		}
 	}
 
 	if (Input::IsKeyDown(DIK_P))
 	{
 		pGoal->SetGoalFlag(true);
-		SceneManager* scene = (SceneManager*)FindObject("SceneManager");
-		scene->ChangeScene(SCENE_ID_RESULT);
+		sceneManager->ChangeScene(SCENE_ID_RESULT);
 	}
 }
 

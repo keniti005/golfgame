@@ -25,7 +25,7 @@ void ResultScene::Initialize()
 void ResultScene::Update()
 {
 	SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
-	Data* data = (Data*)FindObject("Data");
+	Data* pData = (Data*)FindObject("Data");
 	if (Input::IsKey(DIK_T))
 	{
 		sceneManager->ChangeScene(SCENE_ID_TITLE);
@@ -33,7 +33,7 @@ void ResultScene::Update()
 	if (Input::IsKey(DIK_SPACE))
 	{
 		sceneManager->ChangeScene(SCENE_ID_PLAY);
-		data->NextStage();
+		pData->NextStage();
 	}
 }
 

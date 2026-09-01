@@ -14,7 +14,7 @@
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
 	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), moveRock_(false)
+	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), KeyRock_(false)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -45,20 +45,27 @@ void Player::Initialize()
 void Player::Update()
 {
 	UI* pUI = (UI*)FindObject("UI");
-	if (Input::IsKeyDown(DIK_SPACE))
+	Data* pData = (Data*)FindObject("Data");
+	if (pData->IsTutorialFlag())
 	{
-		//pUI->SetTutorialPhase(tutorialPhase_ + 1);
+		KeyRock_ = true;
+	}
+	if (Input::IsKeyDown(DIK_SPACE) && pData->IsTutorialFlag())
+	{
+		static int tutorialPhase = 0;
+		tutorialPhase++;
+		pUI->SetTutorialPhase(tutorialPhase);
 	}
 
-	if (Input::IsKeyDown(DIK_M) && !(moveRock_))
+	if (Input::IsKeyDown(DIK_M) && !(KeyRock_))
 	{
 		ChangeCamera();
 	}
-	if (Input::IsKey(DIK_RIGHT) && !(moveRock_))
+	if (Input::IsKey(DIK_RIGHT) && !(KeyRock_))
 	{
 		transform_.rotate_.y += 1.2f;
 	}
-	if (Input::IsKey(DIK_LEFT) && !(moveRock_))
+	if (Input::IsKey(DIK_LEFT) && !(KeyRock_))
 	{
 		transform_.rotate_.y -= 1.2f;
 	}
@@ -68,7 +75,7 @@ void Player::Update()
 #if true
 	GolfClub* pGolfClub = (GolfClub*)FindObject("GolfClub");
 	const float MAX_SPEED = 3.0f;
-	static bool pushKeyRock = false;
+	//static bool pushKeyRock = false;
 
 	switch (pGolfClub->ChangeClub())
 	{
@@ -91,9 +98,9 @@ void Player::Update()
 #if true
 	if (!(isShoot_))
 	{
-		if (Input::IsKeyDown(DIK_SPACE) && camTargetNow_ == PLAYER && !(pushKeyRock))
+		if (Input::IsKeyDown(DIK_SPACE) && camTargetNow_ == PLAYER && !(KeyRock_))
 		{
-			pushKeyRock = true;
+			KeyRock_ = true;
 			pGolfClub->IsAnimStart(true);
 			pUI->AddTurns();
 		}
@@ -120,24 +127,26 @@ void Player::Update()
 		}
 	}
 #endif
-	if (!(isFly_))
+	else
 	{
-		if (force_ > 0)
+		if (!(isFly_))
 		{
-			force_ += friction_ * dt;//減速
+			if (force_ > 0)
+			{
+				force_ += friction_ * dt;//減速
+			}
+			else if (!(isLakeAreaHit_))
+			{
+				//プレイヤーの値やフラグを初期化
+				force_ = 0.0f;
+				vy = 0.0f;
+				isShoot_ = false;
+				isTreeHit_ = false;
+				KeyRock_ = false;
+			}
 		}
-		else if (!(isLakeAreaHit_))
-		{
-			//プレイヤーの値やフラグを初期化
-			force_ = 0.0f;
-			vy = 0.0f;
-			isShoot_ = false;
-			isTreeHit_ = false;
-			pushKeyRock = false;
-		}
+		vy += gravity_ * dt;//落下
 	}
-	vy += gravity_ * dt;//落下
-
 	//最高スピード
 	if (force_ > MAX_SPEED)
 	{
@@ -414,9 +423,9 @@ bool Player::HitAreaRayCast(int hModel)
 	return false;
 }
 
-void Player::SetMoveRock_(bool rock)
+void Player::SetKeyRock_(bool rock)
 {
-	
+	KeyRock_ = rock;
 }
 
 void Player::ChangeCamera()

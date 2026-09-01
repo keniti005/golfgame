@@ -23,12 +23,18 @@ void TitleScene::Initialize()
 //XV
 void TitleScene::Update()
 {
+	Data* pData = (Data*)FindObject("Data");
 	if (Input::IsKeyDown(DIK_SPACE))
 	{
 		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
 		sceneManager->ChangeScene(SCENE_ID_PLAY);
-		Data* data = (Data*)FindObject("Data");
-		data->StageNumSave(0);
+		pData->StageNumSave(0);
+	}
+	if(Input::IsKeyDown(DIK_T))
+	{
+		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
+		sceneManager->ChangeScene(SCENE_ID_PLAY);
+		pData->SetTutorialFlag(true);
 	}
 }
 

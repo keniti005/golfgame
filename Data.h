@@ -19,9 +19,17 @@ public:
 
 	void ResultSave(float minuteTime, float secondTime, int turn);
 	void ResultLoad(float& minuteTime, float& secondTime, int& turn);
+
+	void SetTutorialFlag(bool flag) { tutorialFlag_ = flag; }//trueで表示中する,falseで非表示
+	bool IsTutorialFlag() { return tutorialFlag_; }
+
+	void playerSpawnPos(Transform pos) { tPlayerSpawnPos_ = pos; }
+	Transform GetPlayerSpawnPos() { return tPlayerSpawnPos_; }
+
 private:
 	int stageDataNum_;
 	int stageDataMaxNum_;
+	Transform tPlayerSpawnPos_;//プレイヤーの初期スポーン位置
 
 	float timeData_;
 	int turnData_;

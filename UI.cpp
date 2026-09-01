@@ -10,7 +10,7 @@ UI::UI(GameObject* parent)
 	:GameObject(parent, "UI"),clearText_("GameClear"),turnText_("trun:"),
 	pText_(nullptr), hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f), tutorialPhase_(0),
 	hTimerPict_(-1), hTurnPict_(-1), hTitlePict_(-1), hResultPict_(-1), hResultTimer_(-1), hResultTurn_(-1),
-	sceneID_(SCENE_ID_TITLE), turns_(0)
+	hTextPict_(-1),sceneID_(SCENE_ID_TITLE), turns_(0)
 {
 }
 
@@ -46,19 +46,27 @@ void UI::Initialize()
 	}
 
 	//チュートリアルのテキスト画像を読み込む
-	hTutorialPict_.push_back(Image::Load("tutorialText_00.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_01.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_02.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_03.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_04.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_05.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_06.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_07.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_08.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_09.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_10.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_11.png"));
-	hTutorialPict_.push_back(Image::Load("tutorialText_12.png"));
+	std::vector<std::string> fileName = {
+		"tutorialText_00.png",
+		"tutorialText_01.png",
+		"tutorialText_02.png",
+		"tutorialText_03.png",
+		"tutorialText_04.png",
+		"tutorialText_05.png",
+		"tutorialText_06.png",
+		"tutorialText_07.png",
+		"tutorialText_08.png",
+		"tutorialText_09.png",
+		"tutorialText_10.png",
+		"tutorialText_11.png",
+		"tutorialText_12.png",
+		"tutorialText_13.png",
+		"tutorialText_14.png"
+	};
+	for (int i = 0; i < fileName.size(); i++)
+	{
+		hTutorialPict_.push_back(Image::Load(fileName[i]));
+	}
 
 	for (int i = 0; i < hTutorialPict_.size(); i++)
 	{
@@ -113,7 +121,7 @@ void UI::Update()
 		青	   -0.1～0.1 1段階
 		*/
 		//移動範囲-0.1～0.5(0.6の差)
-		if (!(pPlayer->IsShoot()))
+		if (!(pPlayer->IsKeyRock()))
 		{
 			if (tArow.position_.y < 0.5f)
 			{
@@ -240,7 +248,7 @@ void UI::Draw()
 		}
 		else
 		{
- 			pData->ResultSave(minuteTimer_, secondTimer_, turns_);
+			pData->ResultSave(minuteTimer_, secondTimer_, turns_);
 		}
 
 		if (pPlayer->IsShoot())//矢印の位置を初期化
@@ -248,17 +256,63 @@ void UI::Draw()
 			tArow.position_.y = tHitMeta.position_.y - 0.3f;
 		}
 
-		if (tutorialPhase_ == 1)
+		if (pData->IsTutorialFlag() == true)
 		{
-			DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
-			DrawTutorialText(1, 300, 200);
-			DrawTutorialText(2, 300, 300);
-		}
-		else if (tutorialPhase_ == 2)
-		{
-			DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
-			DrawTutorialText(3, 300, 200);
-			DrawTutorialText(4, 300, 300);
+			if (tutorialPhase_ == 0)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(1, 300, 200);
+			}
+			else if (tutorialPhase_ == 1)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(2, 300, 200);
+				DrawTutorialText(3, 300, 300);
+			}
+			else if (tutorialPhase_ == 2)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(4, 300, 200);
+				DrawTutorialText(5, 300, 400);
+			}
+			else if (tutorialPhase_ == 3)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(6, 300, 200);
+				DrawTutorialText(7, 300, 300);
+			}
+			else if (tutorialPhase_ == 4)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(8, 300, 200);
+				DrawTutorialText(9, 300, 300);
+
+			}
+			else if (tutorialPhase_ == 5)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(10, 300, 200);
+				DrawTutorialText(11, 300, 300);
+			}
+			else if (tutorialPhase_ == 6)
+			{
+				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(12, 300, 200);
+			}
+			else if (tutorialPhase_ == 7)
+			{
+				DrawTutorialText(13, 300, 200);
+				DrawTutorialText(14, Direct3D::screenWidth_ / 2, 600);
+			}
+			else if (tutorialPhase_ == 8)
+			{
+				minuteTimer_ = 0.0f;
+				secondTimer_ = 0.0f;
+				turns_ = 0;
+				pPlayer->SetPosition(pData->GetPlayerSpawnPos().position_);
+				pPlayer->SetKeyRock_(false);
+				pData->SetTutorialFlag(false);
+			}
 		}
 	}
 	else if (sceneID_ == SCENE_ID_RESULT)

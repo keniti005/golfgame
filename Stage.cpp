@@ -64,6 +64,8 @@ void Stage::Initialize()
 				tPlayerPos.position_.y = 0.0f;
 				tPlayerPos.position_.z = -(10.0f * cy + player->GetScale().z);
 				player->SetPosition(tPlayerPos.position_);
+				Data* pData = (Data*)FindObject("Data");
+				pData->playerSpawnPos(tPlayerPos);
 			}
 			else if (csv.GetValue(cx, cy) == 1)
 			{

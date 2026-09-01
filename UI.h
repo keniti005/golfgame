@@ -16,11 +16,11 @@ public:
 	void Draw() override;
 	void Release() override;
 
-	int tutorialPhase_;
 	Transform SetPicturePos(int x, int y);
 	void SetSceneFlag(SCENE_ID sceneID) { sceneID_ = sceneID; }
 	void AddTurns() { turns_++; }
-
+	void SetTutorialPhase(int phase) { tutorialPhase_ = phase; }
+	int GetTutorialPhase() const { return tutorialPhase_; }
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
 
@@ -49,6 +49,7 @@ private:
 	float secondTimer_;
 	float minuteTimer_;
 	int turns_;
+	int tutorialPhase_;
 	std::string clearText_;
 	std::string turnText_;
 	Text* pText_;
