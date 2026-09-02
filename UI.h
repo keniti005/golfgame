@@ -21,6 +21,11 @@ public:
 	void AddTurns() { turns_++; }
 	void SetTutorialPhase(int phase) { tutorialPhase_ = phase; }
 	int GetTutorialPhase() const { return tutorialPhase_; }
+
+	bool IsTutorialPhaseClub() const { return (tutorialPhase_ == 2 || tutorialPhase_ == 3); }//クラブの種類変更の操作が可能なフェーズ
+	bool IsTutorialPhaseBoll() const { return tutorialPhase_ == 3; }//ボールの打つ操作が可能なフェーズ
+	bool IsTutorialPhaseCamera() const { return (tutorialPhase_ == 4 || tutorialPhase_ == 5 || tutorialPhase_ == 6); }//カメラの視点変更操作が可能なフェーズ
+
 private:
 	void DrawTutorialText(int tutorialIndex,int x, int y);
 

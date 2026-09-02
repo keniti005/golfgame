@@ -1,5 +1,7 @@
 #include "GolfClub.h"
 #include "Player.h"
+#include "Data.h"
+#include "UI.h"
 #include "Engine/Input.h"
 #include "Engine/Model.h"
 #include "Engine/Global.h"
@@ -63,7 +65,7 @@ void GolfClub::Update()
 		{
 			Model::SetAnimFrame(hModels_[IRONCLUB], startFrame, endFrame, animSpeed);
 			Model::SetAnimFrame(hModels_[WOODENCLUB], startFrame, endFrame, animSpeed);
-			Model::SetAnimFrame(hModels_[SMALLCLUB], startFrame, endFrame, animSpeed + 2);
+			Model::SetAnimFrame(hModels_[SMALLCLUB], startFrame, endFrame, animSpeed + 2.0f);
 		}
 	}
 
@@ -103,7 +105,9 @@ void GolfClub::Release()
 
 int GolfClub::ChangeClub()
 {
-	if (Input::IsKeyDown(DIK_UP))
+	Player* pPlayer = (Player*)FindObject("Player");
+	UI* pUI = (UI*)FindObject("UI");
+	if (Input::IsKeyDown(DIK_UP) && (!(pPlayer->IsKeyRock()) || pUI->IsTutorialPhaseClub()))
 	{
 		switch (club_)
 		{
@@ -121,7 +125,7 @@ int GolfClub::ChangeClub()
 			break;
 		}
 	}
-	if (Input::IsKeyDown(DIK_DOWN))
+	if (Input::IsKeyDown(DIK_DOWN) && (!(pPlayer->IsKeyRock()) || pUI->IsTutorialPhaseClub()))
 	{
 		switch (club_)
 		{

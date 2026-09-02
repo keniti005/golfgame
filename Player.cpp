@@ -14,7 +14,7 @@
 Player::Player(GameObject* parent)
 	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
 	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), KeyRock_(false)
+	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), keyRock_(false)
 	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
 {
 }
@@ -44,28 +44,18 @@ void Player::Initialize()
 
 void Player::Update()
 {
+	static int tutorialPhase = 0;
 	UI* pUI = (UI*)FindObject("UI");
 	Data* pData = (Data*)FindObject("Data");
-	if (pData->IsTutorialFlag())
-	{
-		KeyRock_ = true;
-	}
-	if (Input::IsKeyDown(DIK_SPACE) && pData->IsTutorialFlag())
-	{
-		static int tutorialPhase = 0;
-		tutorialPhase++;
-		pUI->SetTutorialPhase(tutorialPhase);
-	}
-
-	if (Input::IsKeyDown(DIK_M) && !(KeyRock_))
+	if (Input::IsKeyDown(DIK_M) && !((keyRock_) && pUI->IsTutorialPhaseBoll()))
 	{
 		ChangeCamera();
 	}
-	if (Input::IsKey(DIK_RIGHT) && !(KeyRock_))
+	if (Input::IsKey(DIK_RIGHT) && !(keyRock_))
 	{
 		transform_.rotate_.y += 1.2f;
 	}
-	if (Input::IsKey(DIK_LEFT) && !(KeyRock_))
+	if (Input::IsKey(DIK_LEFT) && !(keyRock_))
 	{
 		transform_.rotate_.y -= 1.2f;
 	}
@@ -98,9 +88,9 @@ void Player::Update()
 #if true
 	if (!(isShoot_))
 	{
-		if (Input::IsKeyDown(DIK_SPACE) && camTargetNow_ == PLAYER && !(KeyRock_))
+		if (Input::IsKeyDown(DIK_SPACE) && camTargetNow_ == PLAYER && !(keyRock_))
 		{
-			KeyRock_ = true;
+			keyRock_ = true;
 			pGolfClub->IsAnimStart(true);
 			pUI->AddTurns();
 		}
@@ -142,7 +132,12 @@ void Player::Update()
 				vy = 0.0f;
 				isShoot_ = false;
 				isTreeHit_ = false;
-				KeyRock_ = false;
+				keyRock_ = false;
+				if (pData->IsTutorialFlag() && pUI->IsTutorialPhaseBoll())
+				{
+					tutorialPhase++;
+					pUI->SetTutorialPhase(tutorialPhase);
+				}
 			}
 		}
 		vy += gravity_ * dt;//落下
@@ -342,6 +337,12 @@ void Player::Update()
 	default:
 		break;
 	}
+
+	if (Input::IsKeyDown(DIK_SPACE) && pData->IsTutorialFlag() && !(pUI->IsTutorialPhaseBoll()))//チュートリアル中にスペースキーを押したらチュートリアルのフェーズを進める
+	{
+		tutorialPhase++;
+		pUI->SetTutorialPhase(tutorialPhase);
+	}
 }
 
 void Player::Draw()
@@ -423,9 +424,9 @@ bool Player::HitAreaRayCast(int hModel)
 	return false;
 }
 
-void Player::SetKeyRock_(bool rock)
+void Player::SetKeyRock(bool rock)
 {
-	KeyRock_ = rock;
+	keyRock_ = rock;
 }
 
 void Player::ChangeCamera()

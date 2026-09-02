@@ -258,6 +258,15 @@ void UI::Draw()
 
 		if (pData->IsTutorialFlag() == true)
 		{
+			if (!(IsTutorialPhaseBoll()))
+			{
+				pPlayer->SetKeyRock(true);//チュートリアル中はキー操作をロックする
+			}
+			else
+			{
+				pPlayer->SetKeyRock(false);//ボールを打つ操作が可能なフェーズではキー操作をロックしない
+			}
+
 			if (tutorialPhase_ == 0)
 			{
 				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
@@ -269,19 +278,18 @@ void UI::Draw()
 				DrawTutorialText(2, 300, 200);
 				DrawTutorialText(3, 300, 300);
 			}
-			else if (tutorialPhase_ == 2)
+			else if (tutorialPhase_ == 2)//チュートリアルの3段階目　クラブの種類を変更する操作の説明
 			{
 				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
 				DrawTutorialText(4, 300, 200);
 				DrawTutorialText(5, 300, 400);
 			}
-			else if (tutorialPhase_ == 3)
+			else if (tutorialPhase_ == 3)//チュートリアルの3段階目　ここでボールを打つ操作をする
 			{
-				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
-				DrawTutorialText(6, 300, 200);
-				DrawTutorialText(7, 300, 300);
+				DrawTutorialText(6, Direct3D::screenWidth_ / 2, 600);
+				DrawTutorialText(7, 300, 200);
 			}
-			else if (tutorialPhase_ == 4)
+			else if (tutorialPhase_ == 4)//チュートリアルの4段階目　ステージを見下ろす操作をさせる
 			{
 				DrawTutorialText(0, Direct3D::screenWidth_ / 2, 600);
 				DrawTutorialText(8, 300, 200);
@@ -310,7 +318,8 @@ void UI::Draw()
 				secondTimer_ = 0.0f;
 				turns_ = 0;
 				pPlayer->SetPosition(pData->GetPlayerSpawnPos().position_);
-				pPlayer->SetKeyRock_(false);
+				pPlayer->SetKeyRock(false);
+				pPlayer->SetCameraMode(PLAYER);
 				pData->SetTutorialFlag(false);
 			}
 		}

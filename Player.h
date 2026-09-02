@@ -30,11 +30,12 @@ public:
     void OnCollision(GameObject* pTarget) override;
 
     bool IsShoot() const { return isShoot_; }
-	bool IsKeyRock() const { return KeyRock_; }
+	bool IsKeyRock() const { return keyRock_; }
     void SetRange(int range);
     CAMERA CameraMode() const { return camTargetNow_; }
-    void SetKeyRock_(bool rock);//trueでon,falseでoff
-    
+	void SetCameraMode(CAMERA camera) { camTargetNow_ = camera; }
+    void SetKeyRock(bool rock);//trueでon,falseでoff
+	bool KeyRock() const { return keyRock_; }
 private:
     void ChangeCamera();
     void RayCast(int hModel);
@@ -59,7 +60,7 @@ private:
 	bool isLakeAreaHit_;
 	bool isSandAreaHit_;
     bool isOutAreaHit_;
-	bool KeyRock_;//キーを押したかどうか
+	bool keyRock_;//キーを押したかどうか
     CAMERA camTargetNow_;
 };
 
