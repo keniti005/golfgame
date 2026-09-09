@@ -46,6 +46,7 @@ private:
     int rangeNum_;
     MyStruct velocity_;
 	XMFLOAT3 respawnPos_;//リスポーン地点
+	int tutorialPhase_;//チュートリアルの進行度
 
     float mass_;//質量
     float force_;//力

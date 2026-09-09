@@ -21,11 +21,10 @@ public:
 	void ResultLoad(float& minuteTime, float& secondTime, int& turn);
 
 	void SetTutorialFlag(bool flag) { tutorialFlag_ = flag; }//trueで表示中する,falseで非表示
-	bool IsTutorialFlag() { return tutorialFlag_; }
+	bool IsTutorialFlag() const { return tutorialFlag_; }
 
 	void playerSpawnPos(Transform pos) { tPlayerSpawnPos_ = pos; }
-	Transform GetPlayerSpawnPos() { return tPlayerSpawnPos_; }
-
+	Transform GetPlayerSpawnPos() const { return tPlayerSpawnPos_; }
 private:
 	int stageDataNum_;
 	int stageDataMaxNum_;

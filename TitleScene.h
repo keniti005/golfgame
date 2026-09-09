@@ -21,4 +21,5 @@ public:
 	//ŠJ•ú
 	void Release() override;
 private:
+	int titlePictPhase_ = 0;
 };

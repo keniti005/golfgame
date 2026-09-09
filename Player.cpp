@@ -12,10 +12,10 @@
 #include <fstream>
 
 Player::Player(GameObject* parent)
-	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f)
-	, velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER) 
-	, respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), keyRock_(false)
-	, isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false)
+	:GameObject(parent, "Player"),hModel_(-1), mass_(0.5f), force_(0.0f), friction_(-1.1f), gravity_(-5.8f),
+	velocity_{ 0.0f,0.0f,0.0f }, vy(0.0f), rangeNum_(0), camTargetNow_(PLAYER), 
+	respawnPos_(0.0f, 0.0f, 0.0f), isShoot_(false), isFly_(false), keyRock_(false), 
+	isTreeHit_(false), isLakeAreaHit_(false), isSandAreaHit_(false), isOutAreaHit_(false), tutorialPhase_(0)
 {
 }
 
@@ -44,7 +44,6 @@ void Player::Initialize()
 
 void Player::Update()
 {
-	static int tutorialPhase = 0;
 	UI* pUI = (UI*)FindObject("UI");
 	Data* pData = (Data*)FindObject("Data");
 	if (Input::IsKeyDown(DIK_M) && !((keyRock_) && pUI->IsTutorialPhaseBoll()))
@@ -75,11 +74,11 @@ void Player::Update()
 		break;
 	case WOODENCLUB:
 		velocity_.y = 2.7f;
-		velocity_.z = 1.4f;
+		velocity_.z = 1.8f;
 		break;
 	case SMALLCLUB:
 		velocity_.y = 0.0f;
-		velocity_.z = 2.4f;
+		velocity_.z = 2.0f;
 		break;
 	default:
 		break;
@@ -111,9 +110,10 @@ void Player::Update()
 			respawnPos_ = transform_.position_;//スポーン地点の設定
 			force_ = (velocity_.z * powerRate_[rangeNum_]) * mass_;
 			vy = velocity_.y * sinf(45.0f) + gravity_ * dt;//斜方投射
+			keyRock_ = true;
 			isShoot_ = true;
 			isFly_ = true;
-			turns_++;//ターン数加算
+			pUI->AddTurns();
 		}
 	}
 #endif
@@ -135,8 +135,8 @@ void Player::Update()
 				keyRock_ = false;
 				if (pData->IsTutorialFlag() && pUI->IsTutorialPhaseBoll())
 				{
-					tutorialPhase++;
-					pUI->SetTutorialPhase(tutorialPhase);
+					tutorialPhase_++;
+					pUI->SetTutorialPhase(tutorialPhase_);
 				}
 			}
 		}
@@ -340,8 +340,8 @@ void Player::Update()
 
 	if (Input::IsKeyDown(DIK_SPACE) && pData->IsTutorialFlag() && !(pUI->IsTutorialPhaseBoll()))//チュートリアル中にスペースキーを押したらチュートリアルのフェーズを進める
 	{
-		tutorialPhase++;
-		pUI->SetTutorialPhase(tutorialPhase);
+		tutorialPhase_++;
+		pUI->SetTutorialPhase(tutorialPhase_);
 	}
 }
 

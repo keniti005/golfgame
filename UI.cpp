@@ -8,9 +8,9 @@
 
 UI::UI(GameObject* parent)
 	:GameObject(parent, "UI"),clearText_("GameClear"),turnText_("trun:"),
-	pText_(nullptr), hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f), tutorialPhase_(0),
-	hTimerPict_(-1), hTurnPict_(-1), hTitlePict_(-1), hResultPict_(-1), hResultTimer_(-1), hResultTurn_(-1),
-	hTextPict_(-1),sceneID_(SCENE_ID_TITLE), turns_(0)
+	hArowPict_(-1), secondTimer_(0.0f), minuteTimer_(0.0f), tutorialPhase_(0),hTimerPict_(-1), 
+	hTurnPict_(-1), hTitlePict_(-1), hResultPict_(-1),hTextPict_(-1), hClearTextPict_(-1), hConfirmedPict_(-1),
+	hNextSpacePict_(-1), sceneID_(SCENE_ID_TITLE), turns_(0), TitlePictPhase_(0), select_(NONE)
 {
 }
 
@@ -20,9 +20,6 @@ UI::~UI()
 
 void UI::Initialize()
 {
-	pText_ = new Text();
-	pText_->Initialize();
-
 	hTitlePict_ = Image::Load("TitlePict.png");
 	assert(hTitlePict_ >= 0);
 
@@ -66,6 +63,10 @@ void UI::Initialize()
 	for (int i = 0; i < fileName.size(); i++)
 	{
 		hTutorialPict_.push_back(Image::Load(fileName[i]));
+		if (fileName[0] == "tutorialText_00.png");
+		{
+			hNextSpacePict_ = Image::Load(fileName[0]);
+		}
 	}
 
 	for (int i = 0; i < hTutorialPict_.size(); i++)
@@ -79,6 +80,13 @@ void UI::Initialize()
 	assert(hTimerPict_ >= 0);
 	hTextPict_ = Image::Load("Text.png");
 	assert(hTextPict_ >= 0);
+	hOperetionPict_ = Image::Load("operateKeybord.png");
+	assert(hOperetionPict_ >= 0);
+	hConfirmedPict_ = Image::Load("TutorialConfirmed.png");
+	assert(hConfirmedPict_ >= 0);
+	hClearTextPict_ = Image::Load("clearText.png");
+	assert(hClearTextPict_ >= 0);
+
 
 	//メータの位置
 	tHitMeta.position_.x = 0.2f;
@@ -100,10 +108,6 @@ void UI::Initialize()
 
 	hResultPict_ = Image::Load("ResultPict.png");
 	assert(hResultPict_ >= 0);
-	hResultTimer_ = Image::Load("ResultTimerText.png");
-	assert(hResultTimer_ >= 0);
-	hResultTurn_ = Image::Load("ResultTurnText.png");
-	assert(hResultTurn_ >= 0);
 }
 
 void UI::Update()
@@ -165,17 +169,49 @@ void UI::Draw()
 	Data* pData = (Data*)FindObject("Data");
 	if (sceneID_ == SCENE_ID_TITLE)
 	{
-		Transform tTitlePict = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
-		Image::SetTransform(hTitlePict_, tTitlePict);
-		Image::Draw(hTitlePict_);
+		if (TitlePictPhase_ == 0)
+		{
+			Transform tTitlePict = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
+			Image::SetTransform(hTitlePict_, tTitlePict);
+			Image::Draw(hTitlePict_);
+		}
+		else if (TitlePictPhase_ == 1)
+		{
+			Transform tOperate = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
+			Image::SetTransform(hOperetionPict_, tOperate);
+			Image::Draw(hOperetionPict_);
+			Transform tNextSpace = SetPicturePos(Direct3D::screenWidth_ / 2, 650);
+			Image::SetTransform(hNextSpacePict_, tNextSpace);
+			Image::Draw(hNextSpacePict_);
+		}
+		else if (TitlePictPhase_ == 2)
+		{
+			Transform tConfirmed = SetPicturePos(Direct3D::screenWidth_ / 2, Direct3D::screenHeight_ / 2);
+			Image::SetTransform(hConfirmedPict_, tConfirmed);
+			Image::Draw(hConfirmedPict_);
+			if (select_ == LEFT)
+			{
+				Transform tSelect = SetPicturePos(Direct3D::screenWidth_ / 2 - 30, Direct3D::screenHeight_ / 2 + 165);
+				Image::SetTransform(hArowPict_, tSelect);
+				Image::Draw(hArowPict_);
+			}
+			else if(select_ == RIGHT)
+			{
+				Transform tSelect = SetPicturePos(Direct3D::screenWidth_ / 2 + 320, Direct3D::screenHeight_ / 2 + 165);
+				Image::SetTransform(hArowPict_, tSelect);
+				Image::Draw(hArowPict_);
+			}
+		}
 	}
 	if (sceneID_ == SCENE_ID_PLAY)
 	{
 		int currentClub = pGolfClub->GetClub();//クラブの種類を取得
 
-		if (pGoal->IsGoal())
+		if (pGoal->IsGoal())//ゲームクリアの文字表示
 		{
-			pText_->Draw(600, 50, clearText_.c_str());//ゲームクリアの文字表示
+			Transform tClearText = SetPicturePos(Direct3D::screenWidth_ / 2, 50);
+			Image::SetTransform(hClearTextPict_, tClearText);
+			Image::Draw(hClearTextPict_);
 		}
 		else if (!(pGoal->IsGoal()) && pPlayer->CameraMode() == PLAYER)
 		{
@@ -223,7 +259,7 @@ void UI::Draw()
 			//timeNum_.push_back((int)secondTimer_ / 10);//秒の10の位
 			//timeNum_.push_back((int)secondTimer_ % 10);//秒の1の位
 
-			for (int i = 0; i < timeNum_.size(); i++)
+			for (int i = 0; i < timeNum_.size(); i++)//タイマーの表示
 			{
 				Transform tTimeNumber = SetPicturePos(250 + 25 * i, 50);
 				Image::SetTransform(hTextPict_, tTimeNumber);
@@ -238,7 +274,7 @@ void UI::Draw()
 			turnNum_[0] = ((turns_ / 10));//ターン数の10の位
 			turnNum_[1] = ((turns_ % 10));//ターン数の1の位
 
-			for (int i = 0; i < turnNum_.size(); i++)
+			for (int i = 0; i < turnNum_.size(); i++)//ターン数の表示
 			{
 				Transform tTurnNumber = SetPicturePos(250 + 25 * i, 100);
 				Image::SetTransform(hTextPict_, tTurnNumber);
@@ -312,7 +348,7 @@ void UI::Draw()
 				DrawTutorialText(13, 300, 200);
 				DrawTutorialText(14, Direct3D::screenWidth_ / 2, 600);
 			}
-			else if (tutorialPhase_ == 8)
+			else if (tutorialPhase_ == 8)//ここでチュートリアルは終了　初期化をしてゲームを開始する
 			{
 				minuteTimer_ = 0.0f;
 				secondTimer_ = 0.0f;
@@ -341,12 +377,12 @@ void UI::Draw()
 		Image::Draw(hResultPict_);
 
 		Transform tResultTimer = SetPicturePos(Direct3D::screenWidth_ / 2, 200);
-		Image::SetTransform(hResultTimer_, tResultTimer);
-		Image::Draw(hResultTimer_);
+		Image::SetTransform(hTimerPict_, tResultTimer);
+		Image::Draw(hTimerPict_);
 
 		Transform tResultTurn = SetPicturePos(Direct3D::screenWidth_ / 2, 300);
-		Image::SetTransform(hResultTurn_, tResultTurn);
-		Image::Draw(hResultTurn_);
+		Image::SetTransform(hTurnPict_, tResultTurn);
+		Image::Draw(hTurnPict_);
 
 		for (int i = 0;i < timeNum_.size();i++)
 		{

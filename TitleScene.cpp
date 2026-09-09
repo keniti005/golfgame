@@ -8,7 +8,7 @@
 
 //コンストラクタ
 TitleScene::TitleScene(GameObject * parent)
-	: GameObject(parent, "TitleScene")
+	: GameObject(parent, "TitleScene"), titlePictPhase_(0)
 {
 }
 
@@ -18,24 +18,52 @@ void TitleScene::Initialize()
 	Instantiate<UI>(this);
 	UI* pUI = (UI*)FindObject("UI");
 	pUI->SetSceneFlag(SCENE_ID_TITLE);
+	pUI->SetTitlePictPhase(0);
 }
 
 //更新
 void TitleScene::Update()
 {
 	Data* pData = (Data*)FindObject("Data");
+	UI* pUI = (UI*)FindObject("UI");
 	if (Input::IsKeyDown(DIK_SPACE))
 	{
-		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
-		sceneManager->ChangeScene(SCENE_ID_PLAY);
-		pData->StageNumSave(0);
+		if (pUI->GetSelect() == LEFT)
+		{
+			SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
+			sceneManager->ChangeScene(SCENE_ID_PLAY);
+			pData->StageNumSave(0);
+			pData->SetTutorialFlag(true);
+		}
+		else if (pUI->GetSelect() == RIGHT)
+		{
+			SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
+			sceneManager->ChangeScene(SCENE_ID_PLAY);
+			pData->StageNumSave(0);
+			pData->SetTutorialFlag(false);
+		}
+		if (pUI->GetTitlePictPhase() < 2)
+		{
+			titlePictPhase_++;
+			pUI->SetTitlePictPhase(titlePictPhase_);
+		}
 	}
-	if(Input::IsKeyDown(DIK_T))
+	if (Input::IsKeyDown(DIK_RIGHT) && pUI->GetTitlePictPhase() == 2)
 	{
-		SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
-		sceneManager->ChangeScene(SCENE_ID_PLAY);
-		pData->SetTutorialFlag(true);
+		pUI->SetSelect(RIGHT);
 	}
+	if (Input::IsKeyDown(DIK_LEFT) && pUI->GetTitlePictPhase() == 2)
+	{
+		pUI->SetSelect(LEFT);
+	}
+
+	//if(Input::IsKeyDown(DIK_T))
+	//{
+	//	SceneManager* sceneManager = (SceneManager*)FindObject("SceneManager");
+	//	sceneManager->ChangeScene(SCENE_ID_PLAY);
+	//	pData->SetTutorialFlag(true);
+	//}
+
 }
 
 //描画
